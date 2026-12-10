@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="JabonApp.Pages.RecipeEditPage"
+             Title="Nueva receta">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20,8,20,32" Spacing="16">
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="NOMBRE" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Entry x:Name="NameEntry" Placeholder="Ej. Café y moca" />
+                    </Border>
+
+                    <Label Text="EMOJI" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Entry x:Name="EmojiEntry" Placeholder="🧼" />
+                    </Border>
+
+                    <Label Text="DESCRIPCIÓN" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Entry x:Name="DescriptionEntry" Placeholder="Una línea sobre esta receta" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Ingredientes" Style="{StaticResource SectionTitle}" />
+
+                    <Label Text="INGREDIENTE PRINCIPAL" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Picker x:Name="AdditivePicker" Title="Elige un ingrediente" SelectedIndexChanged="OnAdditiveChanged" />
+                    </Border>
+
+                    <Label Text="NOMBRE DEL AROMA" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Entry x:Name="AromaEntry" Placeholder="Ej. Moca" />
+                    </Border>
+
+                    <Label Text="TIPO DE AROMA" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Picker x:Name="TypePicker" />
+                    </Border>
+
+                    <Label Text="INTENSIDAD" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Picker x:Name="IntensityPicker" />
+                    </Border>
+
+                    <Label Text="BASE POR DEFECTO (GRAMOS)" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Entry x:Name="BaseEntry" Keyboard="Numeric" Text="100" />
+                    </Border>
+
+                    <Label Text="COLORANTE (OPCIONAL)" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource FieldBox}">
+                        <Entry x:Name="ColorantEntry" Placeholder="Ej. Colorante marrón" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Card}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Preparación" Style="{StaticResource SectionTitle}" />
+                    <Border Style="{StaticResource FieldBox}" Padding="8,4">
+                        <Editor x:Name="StepsEditor" AutoSize="TextChanges" MinimumHeightRequest="180" BackgroundColor="Transparent" />
+                    </Border>
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Guardar receta" Clicked="OnSaveClicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
